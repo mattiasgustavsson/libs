@@ -273,10 +273,10 @@ strpool_length
 
     int strpool_length( strpool_t const* pool, STRPOOL_U64 handle )
 
-Returns the length, in characters, of the specified string. The resulting value is only valid as long as no call is made 
-to `strpool_init`, `strpool_term`, `strpool_defrag` or `strpool_discard`. It is therefor recommended to never store the 
-value, and always grab it fresh by another call to `strpool_length` when it is needed. `strpool_length` is a very fast 
-function to call - it does little more than an array lookup. If `handle` is invalid, `strpool_length` returns 0.
+Returns the length, in bytes, of the specified string, excluding the terminating null byte. The returned integer is
+not a pointer into the pool. If a string is retained by `strpool_defrag`, its length is unchanged even if its storage
+moves. A cached length describes that string, not a handle that may later become invalid or be reused. If `handle`
+is invalid, `strpool_length` returns 0.
 
 
 strpool_collate
